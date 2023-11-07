@@ -54,6 +54,8 @@ To try it without a domain name and SSL certificates, you can temporarily add an
 11.22.33.44 nsbox.local
 ```
 
+See also: [[Custom domain names]]
+
 Then you need to open up a few ports in the firewall. Run as root:
 
 ```
