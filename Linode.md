@@ -35,7 +35,7 @@ Log out and ssh again as the `nsbox` user. All operations below are executed as 
 
 ```
 $ cd ~
-$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.0/nsbox-linux-amd64 --output nsbox
+$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.1/nsbox-linux-amd64 --output nsbox
 $ chmod +x nsbox
 $ ./nsbox --help
 ```
