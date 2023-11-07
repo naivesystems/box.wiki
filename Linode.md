@@ -46,3 +46,7 @@ $ ./nsbox --help
 $ mkdir workdir
 $ ./nsbox -workdir $PWD/workdir
 ```
+
+### Run as a service
+
+TODO
