@@ -14,6 +14,8 @@ ssh into the Linode as root to continue.
 
 ### Create an unprivileged user
 
+You can actually use whatever username you like.
+
 ```
 # useradd -m -s /bin/bash nsbox
 # mkdir /home/nsbox/.ssh
