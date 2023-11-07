@@ -2,7 +2,7 @@
 
 Choose a Distribution: AlmaLinux 9
 
-Linode Plan: Shared CPU -> Linode 4 GB
+Linode Plan: Shared CPU -> Linode 8 GB
 
 ssh into the Linode as root to continue.
 
