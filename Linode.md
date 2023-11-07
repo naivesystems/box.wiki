@@ -115,7 +115,7 @@ Enable and start the service:
 # systemctl enable --now nsbox.service
 ```
 
-To tail its logs:
+To tail its logs with color:
 
 ```
 # journalctl --output cat -fu nsbox.service
