@@ -66,11 +66,7 @@ To try it without a domain name and SSL certificates, you can temporarily add an
 Then you need to open up a few ports in the firewall. Run as root:
 
 ```
-# firewall-cmd --add-port=8080/tcp
-# firewall-cmd --add-port=8443/tcp
-# firewall-cmd --add-port=9440-9444/tcp
-# firewall-cmd --add-port=9992/tcp
-# firewall-cmd --add-port=29418/tcp
+# firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
 ```
 
 Now you can open the following links:
