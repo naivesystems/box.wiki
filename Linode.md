@@ -6,13 +6,6 @@ Linode Plan: Shared CPU -> Linode 8 GB
 
 ssh into the Linode as root to continue.
 
-### Disable SELinux
-
-```
-# setenforce 0
-# sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
-```
-
 ### Install dependencies
 
 ```
@@ -87,6 +80,13 @@ To make the firewall rules permanent:
 ### Run as a service
 
 `Ctrl-C` the above command you started in the first run.
+
+SELinux will probably be unhappy about running things directly from user home. Let's disable it for now. You may also try to customize your SELinux policy if really needed.
+
+```
+# setenforce 0
+# sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
+```
 
 Create a file under `/etc/systemd/system/nsbox.service` with the following contents:
 
