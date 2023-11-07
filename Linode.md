@@ -15,20 +15,34 @@ ssh into the Linode as root to continue.
 
 ### Install dependencies
 
+```
+# dnf install -y git podman tar
+```
+
 ### Create an unprivileged user
 
 ```
 # useradd -m -s /bin/bash nsbox
-# su nsbox
+# mkdir /home/nsbox/.ssh
+# cp /root/.ssh/authorized_keys /home/nsbox/.ssh/
+# chmod 700 /home/nsbox/.ssh
+# chown -R nsbox:nsbox /home/nsbox/.ssh
 ```
 
-All operations below are executed as the `nsbox` user.
+Log out and ssh again as the `nsbox` user. All operations below are executed as the `nsbox` user.
 
 ### Download the binary
 
 ```
 $ cd ~
-$ curl https://github.com/naivesystems/box/releases/download/v0.1.0/nsbox-linux-amd64 --output nsbox
+$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.0/nsbox-linux-amd64 --output nsbox
 $ chmod +x nsbox
 $ ./nsbox --help
+```
+
+### First run
+
+```
+$ mkdir workdir
+$ ./nsbox -workdir $PWD/workdir
 ```
