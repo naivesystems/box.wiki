@@ -6,4 +6,6 @@ Linode Plan: Shared CPU -> Linode 8 GB (this is the minimum requirement)
 
 ssh into the Linode as root to continue.
 
+### Installation
+
 Follow the instructions in [[AlmaLinux or Fedora or RHEL]]
