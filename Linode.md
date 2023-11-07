@@ -29,22 +29,22 @@ ssh into the Linode as root to continue.
 # chown -R nsbox:nsbox /home/nsbox/.ssh
 ```
 
-Log out and ssh again as the `nsbox` user. All operations below are executed as the `nsbox` user.
+### First run
 
-### Download the binary
+ssh as the `nsbox` user and run:
 
 ```
-$ cd ~
+$ cd /home/nsbox
 $ curl -L https://github.com/naivesystems/box/releases/download/v0.1.2/nsbox-linux-amd64 --output nsbox
 $ chmod +x nsbox
 $ ./nsbox --help
 ```
 
-### First run
+If the help message prints, continue:
 
 ```
 $ mkdir workdir
-$ ./nsbox -workdir $PWD/workdir
+$ ./nsbox -workdir /home/nsbox/workdir
 ```
 
 Once it's up, you should see something like
