@@ -47,6 +47,47 @@ $ mkdir workdir
 $ ./nsbox -workdir $PWD/workdir
 ```
 
+Once it's up, you should see something like
+
+```
+HO: Using hostname nsbox.local instead of nsbox.local
+2023/11/07 22:55:09 http://127.0.0.1:8081/a/projects/
+2023/11/07 22:55:14 http://127.0.0.1:8081/a/projects/
+...
+```
+
+To try it without a domain name and SSL certificates, you can temporarily add an entry to your `/etc/hosts` file (or `C:\Windows\System32\Drivers\etc\hosts` on Windows).
+
+```
+# add a line to your hosts file, where 11.22.33.44 must be replaced by the actual IP address of your machine
+11.22.33.44 nsbox.local
+```
+
+Then you need to open up a few ports in the firewall. Run as root:
+
+```
+# firewall-cmd --add-port=8080/tcp
+# firewall-cmd --add-port=8443/tcp
+# firewall-cmd --add-port=9440-9444/tcp
+# firewall-cmd --add-port=9992/tcp
+# firewall-cmd --add-port=29418/tcp
+```
+
+Now you can open the following links:
+
+* Redmine: https://nsbox.local:9441
+* Gerrit: https://nsbox.local:9442
+* Buildbot: https://nsbox.local:9443
+* Mailpit: https://nsbox.local:9444
+
+Default username/password is admin/admin.
+
+To make the firewall rules permanent:
+
+```
+# firewall-cmd --runtime-to-permanent
+```
+
 ### Run as a service
 
 TODO
