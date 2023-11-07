@@ -86,4 +86,35 @@ To make the firewall rules permanent:
 
 ### Run as a service
 
-TODO
+`Ctrl-C` the above command you started in the first run.
+
+Create a file under `/etc/systemd/system/nsbox.service` with the following contents:
+
+```
+# cat > /etc/systemd/system/nsbox.service
+[Unit]
+Description=NaiveSystems Box
+After=network.target
+
+[Service]
+User=nsbox
+ExecStart=/home/nsbox/nsbox -workdir /home/nsbox/workdir
+Restart=always
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start the service:
+
+```
+# systemctl daemon-reload
+# systemctl enable --now nsbox.service
+```
+
+To tail its logs:
+
+```
+# journalctl --output cat -fu nsbox.service
+```
