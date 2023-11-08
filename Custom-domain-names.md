@@ -8,7 +8,7 @@ If you want to use Let's Encrypt to get HTTPS certificates, you may also want to
 
 ### HTTP certificates
 
-By default the `nsbox` generates a self-signed certificate under `/home/nsbox/workdir/certs`.
+By default the `nsbox` binary generates a self-signed certificate under `/home/nsbox/workdir/certs`.
 
 If you already have something under `/home/nsbox/workdir/certs` for a different domain name, remove them.
 
