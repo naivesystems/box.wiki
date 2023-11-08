@@ -24,9 +24,9 @@ Rerun your service with
 
 Now you can access the following links:
 
-* Redmine: https://box.corp.example.com:9441
-* Gerrit: https://box.corp.example.com:9442
-* Buildbot: https://box.corp.example.com:9443
-* Mailpit: https://box.corp.example.com:9444
+* Redmine: `https://box.corp.example.com:9441`
+* Gerrit: `https://box.corp.example.com:9442`
+* Buildbot: `https://box.corp.example.com:9443`
+* Mailpit: `https://box.corp.example.com:9444`
 
-If you have a systemd service file, change that as well.
+If you have a systemd service file, change that as well. Remember to run `systemctl daemon-reload`.
