@@ -1,5 +1,14 @@
 Tested on AlmaLinux 9 and Fedora 38.
 
+### Disable SELinux
+
+To simplify this tutorial, we will disable SELinux for now. You may also try to customize your SELinux policy if really needed.
+
+```
+# setenforce 0
+# sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
+```
+
 ### Install dependencies
 
 Run as root:
@@ -80,13 +89,6 @@ To make the firewall rules permanent:
 ### Run as a service
 
 `Ctrl-C` the above command you started in the first run.
-
-SELinux will probably be unhappy about running things directly from user home. Let's disable it for now. You may also try to customize your SELinux policy if really needed.
-
-```
-# setenforce 0
-# sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
-```
 
 Create a file under `/etc/systemd/system/nsbox.service` with the following contents:
 
