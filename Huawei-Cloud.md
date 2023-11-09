@@ -4,17 +4,17 @@ Path: Console -> Elastic Cloud Server -> Buy ECS
 
 1. Configure Basic Settings
 
-Region: ECSs in CN (except HK) may suffer from slow download speed.
+Region: ECSs in CN (except HK) may suffer from slow download speeds.
 
 Specifications: General computing -> 16 GB (this is the minimum requirement)
 
-Image: Public Image -> AlmaLinux 9
+Image: Public image -> AlmaLinux 9
 
 2. Configure Network
 
-Security Group: change to default or sys-FullAccess
+Security Group: change to 'default' or 'Sys-FullAccess'
 
-EIP: Auto assign (You can also use existing EIP as needed)
+EIP: Auto assign (You can also use an existing EIP as needed.)
 
 After confirming all configurations, ssh into the ECS or 'Remote login' as root to continue.
 
