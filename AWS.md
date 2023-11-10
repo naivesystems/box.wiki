@@ -31,6 +31,8 @@ Inbound Security Group Rules
 
 1x 30 GiB gp2 Root volume
 
+Note: A completed installation currently takes about 3-4 GiB. You may adjust the volume size depending on how much data you want to persist.
+
 ### Installation
 
 Use the `fedora` user to ssh into your instance:
