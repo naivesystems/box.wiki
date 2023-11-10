@@ -47,7 +47,7 @@ ssh as the `nsbox` user and run:
 
 ```
 $ cd /home/nsbox
-$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.2/nsbox-linux-amd64 --output nsbox
+$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.3/nsbox-linux-amd64 --output nsbox
 $ chmod +x nsbox
 $ ./nsbox --help
 ```
