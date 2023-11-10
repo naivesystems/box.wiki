@@ -6,7 +6,7 @@
 
 **Instance type**
 
-t3a.large or something with at least 8 GB RAM
+t3a.large (about $55/month) or something with at least 8 GB RAM
 
 **Network settings**
 
