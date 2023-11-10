@@ -19,12 +19,24 @@ Run as root:
 
 ### Create an unprivileged user
 
-You can actually use whatever username you like.
+We are using `nsbox` here. You can actually use whatever username you like.
 
 ```
 # useradd -m -s /bin/bash nsbox
 # mkdir /home/nsbox/.ssh
+```
+
+If you are using a Fedora AMI on AWS, run:
+```
+# cp /home/fedora/.ssh/authorized_keys /home/nsbox/.ssh/
+```
+Otherwise:
+```
 # cp /root/.ssh/authorized_keys /home/nsbox/.ssh/
+```
+
+Finally, adjust the permissions:
+```
 # chmod 700 /home/nsbox/.ssh
 # chown -R nsbox:nsbox /home/nsbox/.ssh
 ```
