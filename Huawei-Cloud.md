@@ -12,14 +12,12 @@ Image: 'Public image' -> AlmaLinux 9.
 
 **Configure Network**
 
-Security Group: Change to 'default' or 'Sys-FullAccess', or you can specify a security group following [[AWS]].
+Security Group: Change to 'default' or 'Sys-FullAccess', or you can specify a security group following the network settings in [[AWS]].
 
 EIP: 'Auto assign'. You can also use an existing EIP as needed.
 
----
-
-After confirming all configurations, ssh into the ECS or 'Remote login' as root to continue.
-
 ### Installation
+
+ssh into the ECS or 'Remote login' as root.
 
 Follow the instructions in [[AlmaLinux or Fedora or RHEL]]
