@@ -77,7 +77,9 @@ To try it without a domain name and SSL certificates, you can temporarily add an
 
 See also: [[Custom domain names]]
 
-Then you need to open up a few ports in the firewall. Run as root:
+If you are using AWS, you must set up your security group's inbound firewall rules properly.
+
+If you are not using AWS, you need to open up a few ports in the firewall. Run as root:
 
 ```
 # firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
