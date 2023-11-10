@@ -26,7 +26,7 @@ We are using `nsbox` here. You can actually use whatever username you like.
 # mkdir /home/nsbox/.ssh
 ```
 
-If you are using a Fedora AMI on AWS, run:
+If you are using a Fedora AMI on [[AWS]], run:
 ```
 # cp /home/fedora/.ssh/authorized_keys /home/nsbox/.ssh/
 ```
@@ -77,7 +77,7 @@ To try it without a domain name and SSL certificates, you can temporarily add an
 
 See also: [[Custom domain names]]
 
-If you are using AWS, you must set up your security group's inbound firewall rules properly.
+If you are using [[AWS]], you must set up your security group's inbound firewall rules properly.
 
 If you are not using AWS, you need to open up a few ports in the firewall. Run as root:
 
