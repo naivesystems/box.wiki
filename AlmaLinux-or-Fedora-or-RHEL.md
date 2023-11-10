@@ -68,7 +68,7 @@ HO: Using hostname nsbox.local instead of nsbox.local
 ...
 ```
 
-To try it without a domain name and SSL certificates, you can temporarily add an entry to your `/etc/hosts` file (or `C:\Windows\System32\Drivers\etc\hosts` on Windows).
+To try it without a dedicated domain name and SSL certificates, you can temporarily add an entry to your `/etc/hosts` file (or `C:\Windows\System32\Drivers\etc\hosts` on Windows).
 
 ```
 # add a line to your hosts file, where 11.22.33.44 must be replaced by the actual IP address of your machine
@@ -77,13 +77,18 @@ To try it without a domain name and SSL certificates, you can temporarily add an
 
 See also: [[Custom domain names]]
 
-If you are using [[AWS]], you must set up your security group's inbound firewall rules properly.
+Firewall setup:
 
-If you are not using AWS, you need to open up a few ports in the firewall. Run as root:
-
-```
-# firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
-```
+* If you are using [[AWS]], you must set up your security group's inbound firewall rules properly.
+* If you are using [[DigitalOcean]], there is nothing to do.
+* Otherwise, you need to open up a few ports in the firewall. Run as root:
+  ```
+  # firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
+  ```
+  To make the firewall rules permanent:
+  ```
+  # firewall-cmd --runtime-to-permanent
+  ```
 
 Now you can open the following links:
 
@@ -93,12 +98,6 @@ Now you can open the following links:
 * Mailpit: https://nsbox.local:9444
 
 Default username/password is admin/admin.
-
-To make the firewall rules permanent:
-
-```
-# firewall-cmd --runtime-to-permanent
-```
 
 ### Run as a service
 
