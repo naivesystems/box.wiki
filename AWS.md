@@ -1,3 +1,5 @@
+### Launch an instance
+
 **Application and OS Images (Amazon Machine Image)**
 
 `ami-023fb534213ca41da` Fedora-Cloud-Base-37-1.7.x86_64-hvm-us-east-1-gp2-0
@@ -28,3 +30,22 @@ Inbound Security Group Rules
 **Configure storage**
 
 1x 30 GiB gp2 Root volume
+
+### Installation
+
+Use the `fedora` user to ssh into your instance:
+
+```
+ssh -i path/to/your.pem fedora@11.22.33.44
+```
+
+(replace 11.22.33.44 with the actual public IP address assigned to your instance)
+
+Run `sudo -i` to become `root`:
+
+```
+[fedora@ip-172-31-56-59 ~]$ sudo -i
+[root@ip-172-31-56-59 ~]#
+```
+
+Follow the instructions in [AlmaLinux or Fedora or RHEL](https://github.com/naivesystems/box/wiki/AlmaLinux-or-Fedora-or-RHEL)
