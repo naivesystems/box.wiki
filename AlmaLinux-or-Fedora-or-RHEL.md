@@ -22,8 +22,8 @@ dnf install -y git podman tar
 We are using `nsbox` here. You can actually use whatever username you like.
 
 ```
-# useradd -m -s /bin/bash nsbox
-# mkdir /home/nsbox/.ssh
+useradd -m -s /bin/bash nsbox
+mkdir /home/nsbox/.ssh
 ```
 
 If you are using a Fedora AMI on [[AWS]], run:
