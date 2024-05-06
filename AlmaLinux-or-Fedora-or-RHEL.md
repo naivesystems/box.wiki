@@ -5,8 +5,8 @@ Tested on AlmaLinux 9 and Fedora 38.
 To simplify this tutorial, we will disable SELinux for now. You may also try to customize your SELinux policy if really needed.
 
 ```
-# setenforce 0
-# sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
+setenforce 0
+sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
 ```
 
 ### Install dependencies
@@ -14,7 +14,7 @@ To simplify this tutorial, we will disable SELinux for now. You may also try to 
 Run as root:
 
 ```
-# dnf install -y git podman tar
+dnf install -y git podman tar
 ```
 
 ### Create an unprivileged user
@@ -28,17 +28,17 @@ We are using `nsbox` here. You can actually use whatever username you like.
 
 If you are using a Fedora AMI on [[AWS]], run:
 ```
-# cp /home/fedora/.ssh/authorized_keys /home/nsbox/.ssh/
+cp /home/fedora/.ssh/authorized_keys /home/nsbox/.ssh/
 ```
 Otherwise:
 ```
-# cp /root/.ssh/authorized_keys /home/nsbox/.ssh/
+cp /root/.ssh/authorized_keys /home/nsbox/.ssh/
 ```
 
 Finally, adjust the permissions:
 ```
-# chmod 700 /home/nsbox/.ssh
-# chown -R nsbox:nsbox /home/nsbox/.ssh
+chmod 700 /home/nsbox/.ssh
+chown -R nsbox:nsbox /home/nsbox/.ssh
 ```
 
 ### First run
@@ -46,17 +46,17 @@ Finally, adjust the permissions:
 ssh as the `nsbox` user and run:
 
 ```
-$ cd /home/nsbox
-$ curl -L https://github.com/naivesystems/box/releases/download/v0.1.3/nsbox-linux-amd64 --output nsbox
-$ chmod +x nsbox
-$ ./nsbox --help
+cd /home/nsbox
+curl -L https://github.com/naivesystems/box/releases/download/v0.1.3/nsbox-linux-amd64 --output nsbox
+chmod +x nsbox
+./nsbox --help
 ```
 
 If the help message prints, continue:
 
 ```
-$ mkdir workdir
-$ ./nsbox -workdir /home/nsbox/workdir
+mkdir workdir
+./nsbox -workdir /home/nsbox/workdir
 ```
 
 Once it's up, you should see something like
@@ -83,11 +83,11 @@ Firewall setup:
 * If you are using [[DigitalOcean]], there is nothing to do.
 * Otherwise, you need to open up a few ports in the firewall. Run as root:
   ```
-  # firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
+  firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
   ```
   To make the firewall rules permanent:
   ```
-  # firewall-cmd --runtime-to-permanent
+  firewall-cmd --runtime-to-permanent
   ```
 
 Now you can open the following links:
@@ -106,7 +106,7 @@ Default username/password is admin/admin.
 Create a file under `/etc/systemd/system/nsbox.service` with the following contents:
 
 ```
-# cat > /etc/systemd/system/nsbox.service
+cat > /etc/systemd/system/nsbox.service
 [Unit]
 Description=NaiveSystems Box
 After=network.target
@@ -124,12 +124,12 @@ WantedBy=multi-user.target
 Enable and start the service:
 
 ```
-# systemctl daemon-reload
-# systemctl enable --now nsbox.service
+systemctl daemon-reload
+systemctl enable --now nsbox.service
 ```
 
 To tail its logs with color:
 
 ```
-# journalctl --output cat -fu nsbox.service
+journalctl --output cat -fu nsbox.service
 ```
