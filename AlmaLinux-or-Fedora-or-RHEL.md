@@ -92,11 +92,12 @@ Firewall setup:
 
 Now you can open the following links:
 
+* Create User: https://nsbox.local:9440/users/new
 * Redmine: https://nsbox.local:9441
 * Gerrit: https://nsbox.local:9442
 * Buildbot: https://nsbox.local:9443
 * Mailpit: https://nsbox.local:9444
-* Add User: https://nsbox.local:7777/users/new
+
 
 Default username/password is admin/admin.
 
