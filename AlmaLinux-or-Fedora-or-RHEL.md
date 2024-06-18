@@ -92,7 +92,7 @@ Firewall setup:
 
 Now you can open the following links:
 
-* Create User: https://nsbox.local:9440/users/new ([Create New User](https://github.com/naivesystems/box/wiki/Create-New-User))
+* [Create New User](https://github.com/naivesystems/box/wiki/Create-New-User): https://nsbox.local:9440/users/new
 * Redmine: https://nsbox.local:9441
 * Gerrit: https://nsbox.local:9442
 * Buildbot: https://nsbox.local:9443
