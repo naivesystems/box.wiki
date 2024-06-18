@@ -96,6 +96,7 @@ Now you can open the following links:
 * Gerrit: https://nsbox.local:9442
 * Buildbot: https://nsbox.local:9443
 * Mailpit: https://nsbox.local:9444
+* Add User: https://nsbox.local:7777/users/new
 
 Default username/password is admin/admin.
 
