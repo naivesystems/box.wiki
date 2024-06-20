@@ -1,9 +1,34 @@
+### Installation
+
+Support the following operating systems or platforms:
+
+[AlmaLinux or Fedora or RHEL](https://github.com/naivesystems/box/wiki/AlmaLinux-or-Fedora-or-RHEL)
+
+[Debian or Ubuntu](https://github.com/naivesystems/box/wiki/Debian-or-Ubuntu)
+
+[AWS](https://github.com/naivesystems/box/wiki/AWS)
+
+[DigitalOcean](https://github.com/naivesystems/box/wiki/DigitalOcean)
+
+[Huawei Cloud](https://github.com/naivesystems/box/wiki/Huawei-Cloud)
+
+[Linode](https://github.com/naivesystems/box/wiki/Linode)
+
 ### Create a Repository in Gerrit (Admin User)
 
 In https://nsbox.local:9442/admin/repos, click "CREATE NEW", fill in the Repository name, and click the "CREATE" button:
 ![image](https://github.com/naivesystems/box/assets/22113324/18fb8136-bbd4-4691-8244-e1458f9db79f)
 
+### Repository Preparation
+
+The repository needs `Makefile`(more compilation methods will be supported in the future) and `Dockerfile` to trigger a build in Buildbot after a commit is updated to Gerrit.
+
+`Dockerfile` is used to generate a container to execute the compilation and testing steps. `Makefile` should support at least `make` and `make test`
+
 ### Create a Code Review
+
+To clone the repository, you need to add the SSH key to 
+https://nsbox.local:9442/settings/#SSHKeys.
 
 On the page of the repository, you will find the clone URL:
 ![image](https://github.com/naivesystems/box/assets/22113324/32f5f8a4-e694-431a-9319-ac927672a0de)
@@ -40,4 +65,35 @@ To ssh://nsbox.local:29418/demo
 error: failed to push some refs to 'ssh://nsbox.local:29418/demo'
 ```
 
-https://nsbox.local:9442/settings/#SSHKeys
+Just follow its instructions. First let's run
+```
+gitdir=$(git rev-parse --git-dir); scp -p -P 29418 admin@nsbox.local:hooks/commit-msg ${gitdir}/hooks/
+```
+
+And then run
+```
+git commit --amend --no-edit
+```
+
+It will amend your last change by running the commit-msg hook.
+
+Now let's try to upload again:
+```
+$ git push origin HEAD:refs/for/master
+Enumerating objects: 17, done.
+Counting objects: 100% (17/17), done.
+Delta compression using up to 56 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (16/16), 2.70 KiB | 2.70 MiB/s, done.
+Total 16 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1)
+remote: Processing changes: refs: 1, updated: 1, done    
+remote: 
+remote: SUCCESS
+remote: 
+remote:   https://nsbox.local:9442/c/demo/+/1 create a test commit
+remote: 
+To ssh://nsbox.local:29418/analyze-demo
+ * [new reference]   HEAD -> refs/for/master
+```
+
