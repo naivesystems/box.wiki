@@ -31,6 +31,7 @@ To clone the repository, you need to add the SSH key to
 https://nsbox.local:9442/settings/#SSHKeys.
 
 On the page of the repository, you will find the clone URL:
+
 ![image](https://github.com/naivesystems/box/assets/22113324/32f5f8a4-e694-431a-9319-ac927672a0de)
 
 Although the commit-msg hook is necessary for creating a code review in Gerrit, we recommend cloning the repository since the clone command with the commit-msg hook may not work correctly.
@@ -97,3 +98,30 @@ To ssh://nsbox.local:29418/analyze-demo
  * [new reference]   HEAD -> refs/for/master
 ```
 
+### Create Redmine Project and Issue
+
+Navigate to https://nsbox.local:9441/projects, click "New project" and fill in the necessary information to create a new project.
+
+In the page of the new project, click the "Issues" tag and then click "New issue". Fill in the information and create a new issue. Each issue will have a unique ID, which can be used to link a Gerrit code review patch with one or more issues.
+
+### Referencing Redmine Issues
+
+By adding `Bug-Id` to commit messages, a code review patch on Gerrit can be linked with a Redmine issue.
+
+An example:
+```
+demo: create a test commit
+
+Bug 1 can be mentioned as b/1 or task 1 or issue 1.
+
+Bug-Id: 1
+Change-Id: I206fe2cddda702dabd57769b5ef4ab5fee6a9b10
+```
+
+On Gerrit:
+
+![image](https://github.com/naivesystems/box/assets/22113324/dbf157f5-41b8-4755-a1db-72903f5453f5)
+
+Follow the link you can visit the issue on Redmine:
+
+![image](https://github.com/naivesystems/box/assets/22113324/17343b2c-b812-49d6-a033-e446d5cf3568)
