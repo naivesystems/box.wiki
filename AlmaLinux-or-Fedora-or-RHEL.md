@@ -111,6 +111,8 @@ See also: [[Custom domain names]]
 
 If you want to use the domain set up on Cloudflare, see [[Cloudflare Tunnel]]
 
+If you want to use the domain set up on AWS, see [[AWS Route 53]]
+
 Firewall setup:
 
 * If you are using [[AWS]], you must set up your security group's inbound firewall rules properly.
