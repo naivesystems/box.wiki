@@ -126,11 +126,11 @@ Firewall setup:
 
 Now you can open the following links:
 
-* [Create New User](https://github.com/naivesystems/box/wiki/Create-New-User): https://portal.nsbox.internal:9441/users/new
-* Redmine: https://bug.nsbox.internal:9441
-* Gerrit: https://review.nsbox.internal:9441
-* Buildbot: https://build.nsbox.internal:9441
-* Mailpit: https://mail.nsbox.internal:9444
+* [Create New User](https://github.com/naivesystems/box/wiki/Create-New-User): https://portal.nsbox.internal:9443/users/new
+* Redmine: https://bug.nsbox.internal:9443
+* Gerrit: https://review.nsbox.internal:9443
+* Buildbot: https://build.nsbox.internal:9443
+* Mailpit: https://mail.nsbox.internal:9443
 
 
 Default username/password is admin/admin.
