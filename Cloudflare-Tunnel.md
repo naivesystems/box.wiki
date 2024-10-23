@@ -26,7 +26,7 @@ Under **Additional application settings**, turn on **No TLS Verify**:
 
 ![image](https://github.com/user-attachments/assets/e961f860-f88b-451f-b947-b19d0ca915e8)
 
-Select Save tunnel.
+Select **Save tunnel**.
 
 Note: When you create a tunnel, you can only add one public hostname. You can configure the created tunnel and add more public hostnames in the **Public Hostnames** tab.
 
