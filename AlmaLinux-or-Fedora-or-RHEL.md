@@ -17,6 +17,16 @@ Run as root:
 dnf install -y git podman tar
 ```
 
+### Modify `ip_unprivileged_port_start`
+
+The default service is bind to port 9443.
+
+If you want to bind to port < 1024, for example the standard HTTPS port 443, you need to run as root:
+
+```
+sysctl net.ipv4.ip_unprivileged_port_start=443
+```
+
 ### Create an unprivileged user
 
 We are using `nsbox` here. You can actually use whatever username you like.
@@ -59,10 +69,25 @@ mkdir workdir
 ./nsbox -workdir /home/nsbox/workdir
 ```
 
+We also allow to customize the subdomains and the port (the following command shows the default values of the subdomain and the port):
+```
+mkdir workdir
+./nsbox --workdir $PWD/workdir/ \
+--hostname nsbox.internal \
+--login_domain login.nsbox.internal \
+--portal_domain portal.nsbox.internal \
+--bug_domain bug.nsbox.internal \
+--build_domain build.nsbox.internal \
+--review_domain review.nsbox.internal \
+--mail_domain mail.nsbox.internal \
+--cross_domain x.nsbox.internal \
+--port 9443
+```
+
 Once it's up, you should see something like
 
 ```
-HO: Using hostname nsbox.local instead of nsbox.local
+HO: Using hostname nsbox.internal instead of nsbox.internal
 2023/11/07 22:55:09 http://127.0.0.1:8081/a/projects/
 2023/11/07 22:55:14 http://127.0.0.1:8081/a/projects/
 ...
@@ -72,10 +97,19 @@ To try it without a dedicated domain name and SSL certificates, you can temporar
 
 ```
 # add a line to your hosts file, where 11.22.33.44 must be replaced by the actual IP address of your machine
-11.22.33.44 nsbox.local
+11.22.33.44 nsbox.internal
+11.22.33.44 login.nsbox.internal
+11.22.33.44 portal.nsbox.internal
+11.22.33.44 review.nsbox.internal
+11.22.33.44 bug.nsbox.internal
+11.22.33.44 build.nsbox.internal
+11.22.33.44 mail.nsbox.internal
+11.22.33.44 x.nsbox.internal
 ```
 
 See also: [[Custom domain names]]
+
+If you want to use the domain set up on Cloudflare, see [[Cloudflare Tunnel]]
 
 Firewall setup:
 
@@ -92,11 +126,11 @@ Firewall setup:
 
 Now you can open the following links:
 
-* [Create New User](https://github.com/naivesystems/box/wiki/Create-New-User): https://nsbox.local:9440/users/new
-* Redmine: https://nsbox.local:9441
-* Gerrit: https://nsbox.local:9442
-* Buildbot: https://nsbox.local:9443
-* Mailpit: https://nsbox.local:9444
+* [Create New User](https://github.com/naivesystems/box/wiki/Create-New-User): https://portal.nsbox.internal:9441/users/new
+* Redmine: https://bug.nsbox.internal:9441
+* Gerrit: https://review.nsbox.internal:9441
+* Buildbot: https://build.nsbox.internal:9441
+* Mailpit: https://mail.nsbox.internal:9444
 
 
 Default username/password is admin/admin.
