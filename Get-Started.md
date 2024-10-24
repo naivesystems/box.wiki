@@ -40,6 +40,12 @@ On the page of the repository, you will find the clone URL:
 
 ![image](https://github.com/naivesystems/box/assets/22113324/32f5f8a4-e694-431a-9319-ac927672a0de)
 
+Notes:
+
+(1) If you bought a domain in Cloudflare or AWS, ensure the domain in the clone URL is added to `.ssh/config` with the correct IP address.
+
+(2) Make sure port 29418 is open.
+
 Although the commit-msg hook is necessary for creating a code review in Gerrit, we recommend cloning the repository since the clone command with the commit-msg hook may not work correctly.
 
 If you want to upload a commit to Gerrit, run:
