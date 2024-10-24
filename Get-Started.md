@@ -16,13 +16,13 @@ Support the following operating systems or platforms:
 
 ### Create Redmine Project and Issue
 
-Navigate to https://nsbox.local:9441/projects, click "New project" and fill in the necessary information to create a new project.
+Navigate to https://bug.nsbox.local:9443/projects, click "New project" and fill in the necessary information to create a new project.
 
 In the page of the new project, click the "Issues" tag and then click "New issue". Fill in the information and create a new issue. Each issue will have a unique ID, which can be used to link a Gerrit code review patch with one or more issues.
 
 ### Create a Repository in Gerrit (Admin User)
 
-In https://nsbox.local:9442/admin/repos, click "CREATE NEW", fill in the Repository name, and click the "CREATE" button:
+In https://review.nsbox.local:9443/admin/repos, click "CREATE NEW", fill in the Repository name, and click the "CREATE" button:
 ![image](https://github.com/naivesystems/box/assets/22113324/18fb8136-bbd4-4691-8244-e1458f9db79f)
 
 ### Repository Preparation
@@ -34,7 +34,7 @@ The repository needs `Makefile`(more compilation methods will be supported in th
 ### Create a Code Review
 
 To clone the repository, you need to add the SSH key to 
-https://nsbox.local:9442/settings/#SSHKeys.
+https://review.nsbox.local:9443/settings/#SSHKeys.
 
 On the page of the repository, you will find the clone URL:
 
