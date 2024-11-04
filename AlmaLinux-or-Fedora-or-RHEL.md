@@ -119,7 +119,7 @@ Firewall setup:
 * If you are using [[DigitalOcean]], there is nothing to do.
 * Otherwise, you need to open up a few ports in the firewall. Run as root:
   ```
-  firewall-cmd --add-port={8080/tcp,8443/tcp,9440-9444/tcp,9992/tcp,29418/tcp}
+  firewall-cmd --add-port={8080/tcp,8443/tcp,9443/tcp,29418/tcp}
   ```
   To make the firewall rules permanent:
   ```
